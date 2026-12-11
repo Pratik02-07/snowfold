@@ -27,7 +27,7 @@ Copy the [browser module](./snowfold.js) beside your HTML and serve both files o
 Download the tarball from the introduction or run `npm run build` to generate it in `_site/`. Put it in your React project and run the following command.
 
 ```sh
-npm install ./snowfold-0.1.0.tgz
+npm install snowfold
 ```
 
 ```jsx
@@ -57,7 +57,3 @@ The full-screen canvas lets clicks and scroll gestures reach the underlying site
 `npm test` builds the introduction, packs the npm archive, verifies the public ES module imports on the server, and checks the actual shipped browser file against a limit of 4,000 bytes at gzip level 9. The build prints the exact byte count and displays the size in kilobytes on the introduction page. The tarball also includes this README and package metadata.
 
 To run the browser checks, install Python's Playwright package and Chrome, then run `python tests/browser_smoke.py`. Set `SNOWFOLD_BROWSER` to `msedge` to use Edge.
-
-## GitHub Pages
-
-When ready to publish, put this project in a GitHub repository, select **Settings → Pages → Source → GitHub Actions**, and push to `main` or manually run the **Snowfold introduction** workflow. The workflow checks the package and uploads `_site/`. All site assets and the tarball use repository-relative links.

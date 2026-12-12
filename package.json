@@ -1,6 +1,6 @@
 {
   "name": "snowfold",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Page-wide drifting snow and six-armed crystals drawn from a single gesture.",
   "license": "MIT",
   "repository": {"type": "git", "url": "git+https://github.com/Pratik02-07/snowfold.git"},

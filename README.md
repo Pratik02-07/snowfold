@@ -1,36 +1,36 @@
 # Snowfold
 
-Snow crystals drift across the viewport as soon as you start the effect. Give visitors a drawing surface and their strokes become six-armed crystals they can flick into the wind. The plain JavaScript and React integrations use the same dependency-free browser module.
+Add drifting snow to any website. Draw a single stroke with a mouse or finger, watch it unfold into a six-armed snowflake, then flick it into the snowfall.
 
-## Install from npm
+[Try the live demo](https://pratik02-07.github.io/snowfold/) · [View on npm](https://www.npmjs.com/package/snowfold) · [Source on GitHub](https://github.com/Pratik02-07/snowfold)
 
-Once published, run `npm install snowfold`. The introduction page also provides the versioned tarball and a copyable prompt for IDE agents.
+**2.48 kB gzipped** · Zero runtime dependencies · Plain JavaScript and React
 
-## Try it locally
-
-From the project source folder, run `npm start` with Node.js 22, npm and tar available. Open [the local introduction](http://127.0.0.1:4173/snowfold/) to draw a crystal, copy an integration example, or download the installable package. To use a different port, set the `PORT` environment variable.
-
-## Plain HTML
-
-Copy the [browser module](./snowfold.js) beside your HTML and serve both files over HTTP.
-
-```html
-<script type="module">
-  import { startSnowfold } from './snowfold.js';
-  const stop = startSnowfold();
-  // Call stop() when your page or route is disposed.
-</script>
-```
-
-## React
-
-Download the tarball from the introduction or run `npm run build` to generate it in `_site/`. Put it in your React project and run the following command.
+## Install
 
 ```sh
 npm install snowfold
 ```
 
+## JavaScript
+
+In a bundled app, start Snowfold once after the page body is available.
+
+```js
+import { startSnowfold } from 'snowfold';
+
+const stop = startSnowfold();
+```
+
+Call `stop()` when the page or route unmounts. It removes the canvas and event listeners.
+
+## React
+
+Mount `<Snowfall />` once in your layout. React runs the cleanup function returned by the effect when the component unmounts.
+
 ```jsx
+'use client';
+
 import { useEffect } from 'react';
 import { startSnowfold } from 'snowfold';
 
@@ -40,20 +40,56 @@ export function Snowfall() {
 }
 ```
 
-Mount `<Snowfall />` once in your page layout. In frameworks with React Server Components, place it in a client component.
+## Plain HTML
 
-## Draw and release
+[Download snowfold.js](https://pratik02-07.github.io/snowfold/snowfold.js) beside your HTML file. Serve both files over HTTP and add this script to the page.
 
-Pass an existing element with a visible width and height as `drawSurface`. The first point of a drag is the center of the crystal. One stroke becomes six arms and the final flick determines the release velocity.
-
-```js
-const stop = startSnowfold({ drawSurface: document.querySelector('#sketchpad') });
+```html
+<script type="module">
+  import { startSnowfold } from './snowfold.js';
+  startSnowfold();
+</script>
 ```
 
-The full-screen canvas lets clicks and scroll gestures reach the underlying site. Only the dedicated sketchpad captures gestures. Calling `stop()` removes the canvas, animation, and listeners and restores the sketchpad's inline touch behavior. Reduced-motion visitors can draw stationary crystals. Switching to a hidden tab pauses the animation.
+## Let visitors draw snowflakes
 
-## Size and checks
+Use this example in place of the basic HTML script. Drag across the dark area to draw one branch. Lift your finger or release the mouse to send the crystal into the wind.
 
-`npm test` builds the introduction, packs the npm archive, verifies the public ES module imports on the server, and checks the actual shipped browser file against a limit of 4,000 bytes at gzip level 9. The build prints the exact byte count and displays the size in kilobytes on the introduction page. The tarball also includes this README and package metadata.
+```html
+<div id="sketchpad" style="height: 240px; background: #102630"></div>
+<script type="module">
+  import { startSnowfold } from './snowfold.js';
 
-To run the browser checks, install Python's Playwright package and Chrome, then run `python tests/browser_smoke.py`. Set `SNOWFOLD_BROWSER` to `msedge` to use Edge.
+  startSnowfold({
+    drawSurface: document.querySelector('#sketchpad')
+  });
+</script>
+```
+
+The snowfall lets clicks and scrolling pass through. Only the drawing area captures gestures. Snowfold pauses in hidden tabs and respects reduced motion by keeping drawn crystals still.
+
+## Prompt for AI coding agents
+
+Copy this into your IDE agent with your project open, or [use the demo’s copy button](https://pratik02-07.github.io/snowfold/#install).
+
+```text
+Add Snowfold to this website. Inspect the project and follow its conventions.
+For a bundled app, run npm install snowfold and import { startSnowfold } from 'snowfold'.
+Start it once after the page body is available.
+For React, mount a client component in the main layout and use
+useEffect(() => startSnowfold(), []) so React handles cleanup.
+For plain HTML without a bundler, download https://pratik02-07.github.io/snowfold/snowfold.js
+beside the HTML file and import it from './snowfold.js' in a module script.
+Preserve reduced-motion support. Clean up on unmount.
+Test that navigation never duplicates the snow and that links and scrolling still work.
+```
+
+## Local development
+
+From the [source repository](https://github.com/Pratik02-07/snowfold), use Node.js 22, npm and tar. Run `npm start` to open a [local preview](http://127.0.0.1:4173/snowfold/). Set `PORT` to change the port.
+
+Run `npm test` to build the demo, check the packaged module and enforce the 4,000-byte gzip budget. With Chrome and Python Playwright installed, run `python tests/browser_smoke.py` for browser checks.
+
+## License
+
+[MIT](https://github.com/Pratik02-07/snowfold/blob/main/LICENSE)

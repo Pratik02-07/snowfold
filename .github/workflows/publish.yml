@@ -15,15 +15,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: '22'
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org/'
+          package-manager-cache: false
+      - run: npm --version
       - name: Verify the package matches its release tag
         run: |
           tag="v$(node -p "require('./package.json').version")"
           git diff --exit-code "$tag" HEAD -- package.json README.md LICENSE snowfold.js
       - run: npm test
-      - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish with npm trusted publishing
+        run: npm publish --access public

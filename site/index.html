@@ -36,13 +36,13 @@
   </div>
   <section class="integration" id="install" aria-labelledby="install-title">
     <div class="wrap install-grid">
-      <div class="install-intro"><p class="eyebrow">Integration</p><h2 id="install-title">Add the drift.</h2><p>Bring Snowfold to your own site with a single browser module.</p><a class="download" href="./{{tarball}}" download>Download npm package <span aria-hidden="true">↓</span></a></div>
+      <div class="install-intro"><p class="eyebrow">Integration</p><h2 id="install-title">Add the drift.</h2><p>Bring Snowfold to your own site with a single browser module.</p><a class="download" href="./{{tarball}}" download>Download .tgz <span aria-hidden="true">↓</span></a></div>
       <div class="instructions">
-        <p>After the npm release, install Snowfold in your project. For early access, use the package download.</p>
+        <p>Install <a href="https://www.npmjs.com/package/snowfold">Snowfold v{{version}}</a> in your project.</p>
         <div class="code-line"><code id="registry-cmd">npm install snowfold</code><button class="copy" data-copy="registry-cmd">Copy</button></div>
-        <div class="switch" role="group" aria-label="Choose an integration"><button id="js-mode" aria-pressed="true">Plain JavaScript</button><button id="react-mode" aria-pressed="false">React</button><button id="agent-mode" aria-pressed="false">IDE prompt</button></div>
-        <div id="plain-instructions"><p>Place the <a href="./snowfold.js" download>browser module</a> beside your HTML and add this script.</p></div>
-        <div id="react-instructions" hidden><p>Download the npm package to your project folder, then install it.</p><div class="code-line"><code id="install-cmd">npm install ./{{tarball}}</code><button class="copy" data-copy="install-cmd">Copy</button></div></div>
+        <div class="switch" style="margin-top: 24px; flex-wrap: wrap" role="group" aria-label="Choose an integration"><button id="js-mode" aria-pressed="true">Plain JavaScript</button><button id="react-mode" aria-pressed="false">React</button><button id="agent-mode" aria-pressed="false">IDE prompt</button></div>
+        <div id="plain-instructions"><p>Using plain HTML? Place the <a href="./snowfold.js" download>browser module</a> beside your HTML and add this script.</p></div>
+        <div id="react-instructions" hidden><p>Mount this component once in your app layout. React removes the snow when the component unmounts.</p></div>
         <p id="agent-help" hidden>Copy this prompt into your coding agent with your project open.</p><div class="codebox"><button class="copy" data-copy="example">Copy</button><pre><code id="example">&lt;script type="module"&gt;
   import { startSnowfold } from './snowfold.js';
   startSnowfold();

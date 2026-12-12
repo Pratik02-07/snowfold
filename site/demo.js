@@ -70,7 +70,7 @@ export function Snowfall() {
   useEffect(() => startSnowfold(), []);
   return null;
 }`;
-const agentPrompt = `Add Snowfold's drifting snow to this website. Inspect the project and follow its existing conventions. Install the snowfold npm package. If the registry package is unavailable, ask me for the tarball from the Snowfold introduction page. Import startSnowfold from 'snowfold' and start it once after the page mounts. In React, call useEffect(() => startSnowfold(), []) inside a client component mounted in the main layout. For plain HTML without a bundler, use the downloadable ES module. Preserve the built-in reduced-motion behavior and call the returned cleanup function on unmount. Verify that links and scrolling still work.`;
+const agentPrompt = `Add Snowfold's drifting snow to this website. Inspect the project and follow its existing conventions. For a bundled app, run npm install snowfold and import { startSnowfold } from 'snowfold'. Start it once when the page mounts. In React, call useEffect(() => startSnowfold(), []) inside a client component mounted in the main layout. For plain HTML without a bundler, download https://pratik02-07.github.io/snowfold/snowfold.js beside the HTML file and import startSnowfold from './snowfold.js' in a module script. Preserve the built-in reduced-motion behavior and call the returned cleanup function on unmount. Verify that links and scrolling still work.`;
 function setExample(mode) {
   const react = mode === 'react';
   const agent = mode === 'agent';

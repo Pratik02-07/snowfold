@@ -1,6 +1,7 @@
 name: Publish to npm
 
 on:
+  workflow_dispatch:
   release:
     types: [published]
 
@@ -12,10 +13,16 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          registry-url: 'https://npmjs.org'
+          registry-url: 'https://registry.npmjs.org/'
+      - name: Verify the package matches its release tag
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          git diff --exit-code "$tag" HEAD -- package.json README.md LICENSE snowfold.js
       - run: npm test
       - run: npm publish --provenance --access public
         env:
